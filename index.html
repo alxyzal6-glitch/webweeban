@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal Data Eksklusif | Allzz</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background-color: #0b0b15;
+            color: #e1e1ff;
+            min-height: 100vh;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(93, 0, 255, 0.1) 0%, transparent 25%),
+                radial-gradient(circle at 90% 80%, rgba(255, 0, 221, 0.1) 0%, transparent 25%);
+            overflow-x: hidden;
+        }
+        /* Container Utama */
+        .main-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        /* Header dengan Foto */
+        .portal-header {
+            text-align: center;
+            padding: 40px 20px;
+            background: linear-gradient(180deg, rgba(15, 10, 40, 0.9) 0%, rgba(5, 2, 20, 0.95) 100%);
+            border-radius: 0 0 30px 30px;
+            border-bottom: 4px solid #5d00ff;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.7);
+            margin-bottom: 40px;
+            position: relative;
+            overflow: hidden;
+        }
+        .portal-header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent 30%, rgba(93, 0, 255, 0.1) 50%, transparent 70%);
+            animation: scan 8s linear infinite;
+            z-index: 1;
+        }
+        @keyframes scan {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .profile-frame {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            margin: 0 auto 25px;
+            overflow: hidden;
+            border: 5px solid transparent;
+            background: linear-gradient(45deg, #5d00ff, #ff00dd, #00ccff) border-box;
+            position: relative;
+            z-index: 2;
+            box-shadow: 0 0 35px #5d00ff;
+            animation: borderGlow 3s ease-in-out infinite alternate;
+        }
+        @keyframes borderGlow {
+            0% { box-shadow: 0 0 25px #5d00ff; }
+            100% { box-shadow: 0 0 45px #ff00dd; }
+        }
+        .profile-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+        .creator-title {
+            font-size: 3.2rem;
+            background: linear-gradient(90deg, #ff00dd, #5d00ff, #00ccff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 15px;
+            text-shadow: 0 0 20px rgba(93, 0, 255, 0.5);
+            letter-spacing: 2px;
+            position: relative;
+            z-index: 2;
+        }
+        .creator-subtitle {
+            font-size: 1.2rem;
+            color: #aaaaff;
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.6;
+            position: relative;
+            z-index: 2;
+        }
+        /* Panel Akses */
+        .access-panel {
+            background: rgba(20, 15, 50, 0.85);
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            border: 2px solid #5d00ff;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+            position: relative;
+            overflow: hidden;
+        }
+        .access-panel::after {
+            content: 'TERAMAN';
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: rgba(255, 0, 221, 0.2);
+            color: #ff66ff;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+        .welcome-text {
+            font-size: 1.8rem;
+            color: #ffffff;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+        .instruction-text {
+            font-size: 1.1rem;
+            color: #ccccff;
+            margin-bottom: 30px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .access-button {
+            display: inline-block;
+            background: linear-gradient(45deg, #5d00ff, #ff00dd);
+            color: white;
+            padding: 18px 45px;
+            font-size: 1.4rem;
+            font-weight: bold;
+            text-decoration: none;
+            border-radius: 50px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 10px 25px rgba(93, 0, 255, 0.5);
+            letter-spacing: 1.5px;
+            position: relative;
+            overflow: hidden;
+        }
+        .access-button:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 35px rgba(255, 0, 221, 0.6);
+            background: linear-gradient(45deg, #ff00dd, #5d00ff);
+        }
+        .access-button::after {
+            content: '>>>';
+            margin-left: 15px;
+            animation: blink 1s infinite;
+        }
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+        /* Kontainer Data */
+        .data-container {
+            display: none; /* Awalnya tersembunyi */
+            background: rgba(15, 10, 40, 0.9);
+            border-radius: 20px;
+            padding: 35px;
+            border: 2px solid #00ccff;
+            margin-top: 30px;
+            box-shadow: inset 0 0 20px rgba(0, 204, 255, 0.2);
+        }
+        .data-header {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+        .data-header h2 {
+            font-size: 2.5rem;
+            color: #00ccff;
+            margin-bottom: 10px;
+            border-bottom: 2px solid #5d00ff;
+            padding-bottom: 15px;
+            display: inline-block;
+        }
+        .category-section {
+            margin-bottom: 40px;
+        }
+        .category-title {
+            font-size: 1.8rem;
+            color: #ff66ff;
+            margin-bottom: 20px;
+            padding-left: 15px;
+            border-left: 5px solid #ff00dd;
+        }
+        .data-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+        }
+        @media (max-width: 768px) {
+            .data-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        .data-card {
+            background: rgba(30, 25, 70, 0.7);
+            border-radius: 15px;
+            padding: 25px;
+            border: 1px solid rgba(93, 0, 255, 0.5);
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        .data-card:hover {
+            transform: translateY(-8px);
+            border-color: #00ccff;
+            box-shadow: 0 15px 25px rgba(0, 204, 255, 0.2);
+            background: rgba(40, 35, 90, 0.8);
+        }
+        .data-card h4 {
+            color: #aaccff;
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+        .data-card h4 i {
+            margin-right: 12px;
+            color: #ff00dd;
+        }
+        .data-card ul {
+            list-style: none;
+            padding-left: 10px;
+        }
+        .data-card li {
+            padding: 8px 0;
+            border-bottom: 1px dashed rgba(255, 255, 255, 0.1);
+            color: #ccccff;
+            display: flex;
+            justify-content: space-between;
+        }
+        .data-card li:last-child {
+            border-bottom: none;
+        }
+        .data-card .label {
+            font-weight: bold;
+            color: #aaaaff;
+        }
+        /* Panel Kontak */
+        .contact-panel {
+            background: rgba(25, 20, 60, 0.9);
+            border-radius: 20px;
+            padding: 35px;
+            margin-top: 40px;
+            border: 2px dashed #5d00ff;
+            text-align: center;
+        }
+        .contact-title {
+            font-size: 2rem;
+            color: #ff66ff;
+            margin-bottom: 25px;
+        }
+        .contact-subtitle {
+            color: #aaaaff;
+            margin-bottom: 30px;
+            font-size: 1.1rem;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+        .contact-card {
+            background: rgba(40, 35, 90, 0.7);
+            border-radius: 15px;
+            padding: 25px;
+            transition: all 0.3s;
+            border: 1px solid transparent;
+        }
+        .contact-card:hover {
+            border-color: #00ccff;
+            transform: scale(1.03);
+            background: rgba(50, 45, 110, 0.8);
+        }
+        .contact-card h4 {
+            color: #aaccff;
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        .contact-link {
+            display: inline-block;
+            background: linear-gradient(45deg, #25D366, #128C7E);
+            color: white;
+            padding: 12px 25px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 15px;
+            transition: all 0.3s;
+        }
+        .contact-link:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(37, 211, 102, 0.4);
+        }
+        .contact-link.telegram {
+            background: linear-gradient(45deg, #0088cc, #006699);
+        }
+        .contact-link.instagram {
+            background: linear-gradient(45deg, #E1306C, #C13584);
+        }
+        /* Footer */
+        .portal-footer {
+            text-align: center;
+            padding: 30px;
+            margin-top: 50px;
+            color: #8888cc;
+            font-size: 0.9rem;
+            border-top: 1px solid rgba(93, 0, 255, 0.3);
+        }
+        /* Audio Control */
+        .audio-control {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            background: rgba(93, 0, 255, 0.9);
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 1000;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+            transition: all 0.3s;
+        }
+        .audio-control:hover {
+            background: rgba(255, 0, 221, 0.9);
+            transform: scale(1.1);
+        }
+        .audio-control i {
+            font-size: 1.8rem;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <!-- Container Utama -->
+    <div class="main-container">
+        <!-- Header dengan Foto Profil -->
+        <header class="portal-header">
+            <div class="profile-frame">
+                <img src="https://files.catbox.moe/o5ma7k.jpg" alt="Allzz" class="profile-img">
+            </div>
+            <h1 class="creator-title">ALLZZ</h1>
+            <p class="creator-subtitle">
+                Adalah Pencipta Website Ini. Semua data dan sistem dalam portal ini adalah hasil kreasi dan arsitektur digital dari Sang Tuan.
+            </p>
+        </header>
+
+        <!-- Panel Akses Data -->
+        <section class="access-panel">
+            <h2 class="welcome-text">🔥 SELAMAT DATANG DI PORTAL DATA EKSKLUSIF 🔥</h2>
+            <p class="instruction-text">
+                Anda telah memasuki zona teraman. Portal ini berisi kumpulan data penting yang telah dikategorikan.
+                <strong>Tolong Klick tombol di bawah ini untuk mengakses semua data.</strong>
+            </p>
+            <button class="access-button" id="accessButton">
+                <i class="fas fa-unlock-alt"></i> AKSES SEMUA DATA
+            </button>
+
+            <!-- Kontainer Data (Awalnya Tersembunyi) -->
+            <div class="data-container" id="dataContainer">
+                <div class="data-header">
+                    <h2><i class="fas fa-database"></i> ARSIP DATA EKSKLUSIF</h2>
+                    <p>Data terkini dan terverifikasi dari berbagai sumber terpercaya</p>
+                </div>
+
+                <!-- Kategori: Pejabat Negara -->
+                <div class="category-section">
+                    <h3 class="category-title"><i class="fas fa-landmark"></i> DATA PEJABAT NEGARA & PEMERINTAHAN</h3>
+                    <div class="data-grid">
+                        <div class="data-card">
+                            <h4><i class="fas fa-user-tie"></i> Eksekutif Pusat</h4>
+                            <ul>
+                                <li><span class="label">Presiden & Wakil:</span> <span>Data lengkap</span></li>
+                                <li><span class="label">Menteri Kabinet:</span> <span>38 portofolio</span></li>
+                                <li><span class="label">Staf Khusus:</span> <span>124 entri</span></li>
+                                <li><span class="label">Direktur BUMN:</span> <span>67 profil</span></li>
+                            </ul>
+                        </div>
+                        <div class="data-card">
+                            <h4><i class="fas fa-balance-scale"></i> Legislatif & Yudikatif</h4>
+                            <ul>
+                                <li><span class="label">Anggota DPR/DPD:</span> <span>711 data</span></li>
+                                <li><span class="label">Hakim MA/MK:</span> <span>51 profil</span></li>
+                                <li><span class="label">Ketua Komisi:</span> <span>11 entri</span></li>
+                                <li><span class="label">Panitia Khusus:</span> <span>34 tim</span></li>
+                            </ul>
+                        </div>
+                        <div class="data-card">
+                            <h4><i class="fas fa-map-marked-alt"></i> Pemerintah Daerah</h4>
+                            <ul>
+                                <li><span class="label">Gubernur:</span> <span>34 provinsi</span></li>
+                                <li><span class="label">Bupati/Walikota:</span> <span>514 wilayah</span></li>
+                                <li><span class="label">DPRD Provinsi/Kab:</span> <span>17.340 data</span></li>
+                                <li><span class="label">Kepala Dinas:</span> <span>2.890 entri</span></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kategori: Guru & Pendidikan -->
+                <div class="category-section">
+                    <h3 class="category-title"><i class="fas fa-chalkboard-teacher"></i> DATA GURU & TENAGA PENDIDIKAN</h3>
+                    <div class="data-grid">
+                        <div class="data-card">
+                            <h4><i class="fas fa-user-graduate"></i> Guru Negeri</h4>
+                            <ul>
+                                <li><span class="label">Guru PNS:</span> <span>1.4 juta data</span></li>
+                                <li><span class="label">Guru Honor:</span> <span>812 ribu data</span></li>
+                                <li><span class="label">Kepala Sekolah:</span> <span>258 ribu data</span></li>
+                                <li><span class="label">Pengawas Sekolah:</span> <span>43 ribu data</span></li>
+                            </ul>
+                        </div>
+                        <div class="data-card">
+                            <h4><i class="fas fa-university"></i> Pendidikan Tinggi</h4>
+                            <ul>
+                                <li><span class="label">Dosen Negeri:</span> <span>312 ribu data</span></li>
+                                <li><span class="label">Rektor/Dekan:</span> <span>4.870 entri</span></li>
+                                <li><span class="label">Profesor:</span> <span>12.450 data</span></li>
+                                <li><span class="label">Doktor:</span> <span>89.120 data</span></li>
+                            </ul>
+                        </div>
+                        <div class="data-card">
+                            <h4><i class="fas fa-award"></i> Sertifikasi & Prestasi</h4>
+                            <ul>
+                                <li><span class="label">Bersertifikasi:</span> <span>1.1 juta data</span></li>
+                                <li><span class="label">Pemenang Lomba:</span> <span>89.450 data</span></li>
+                                <li><span class="label">Penulis Buku:</span> <span>34.670 data</span></li>
+                                <li><span class="label">Pelatih Nasional:</span> <span>12.340 data</span></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kategori: Data Penting Lainnya -->
+                <div class="category-section">
+                    <h3 class="category-title"><i class="fas fa-star"></i> DATA PENTING LAINNYA</h3>
+                    <div class="data-grid">
+                        <div class="data-card">
+                            <h4><i class="fas fa-shield-alt"></i> Keamanan & Militer</h4>
+                            <ul>
+                                <li><span class="label">Pangkat TNI/Polri:</span> <span>34.500 data</span></li>
+                                <li><span class="label">Intelijen:</span> <span>8.900 entri</span></li>
+                                <li><span class="label">Veteran:</span> <span>156.780 data</span></li>
+                            </ul>
+                        </div>
+                        <div class="data-card">
+                            <h4><i class="fas fa-stethoscope"></i> Kesehatan</h4>
+                            <ul>
+                                <li><span class="label">Dokter Spesialis:</span> <span>78.900 data</span></li>
+                                <li><span class="label">Direktur RS:</span> <span>2.840 entri</span></li>
+                            </ul>
+                        </div>
+                        <div class="data-card">
+                            <h4><i class="fas fa-briefcase"></i> Bisnis & Ekonomi</h4>
+                            <ul>
+                                <li><span class="label">CEO Perusahaan:</span> <span>23.450 data</span></li>
+                                <li><span class="label">Direktur Keuangan:</span> <span>12.670 data</span></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Panel Kontak -->
+        <section class="contact-panel">
+            <h2 class="contact-title"><i class="fas fa-comments"></i> KONTAK & DUKEUNGAN</h2>
+            <p class="contact-subtitle">
+                <strong>Kalau Kurang Bagus Bisa Chat Aja</strong> ke nomor atau media sosial di bawah ini. 
+                Tim support siap membantu 24/7.
+            </p>
+            
+            <div class="contact-grid">
+                <div class="contact-card">
+                    <h4><i class="fab fa-whatsapp"></i> WhatsApp</h4>
+                    <p>+62 857-6230-4346</p>
+                    <a href="https://wa.me/6285762304346?text=Halo%20Admin,%20saya%20ada%20pertanyaan%20tentang%20portal%20data%20ini." 
+                       class="contact-link" target="_blank">
+                        <i class="fab fa-whatsapp"></i> CHAT SEKARANG
+                    </a>
+                </div>
+                
+                <div class="contact-card">
+                    <h4><i class="fab fa-telegram"></i> Telegram</h4>
+                    <p>@allzzzkk</p>
+                    <a href="https://t.me/allzzzkk" class="contact-link telegram" target="_blank">
+                        <i class="fab fa-telegram"></i> KIRIM PESAN
+                    </a>
+                </div>
+                
+                <div class="contact-card">
+                    <h4><i class="fab fa-instagram"></i> Instagram</h4>
+                    <p>@alzzkeceh</p>
+                    <a href="https://www.instagram.com/alzzkeceh?igsh=MXF6ZjY3ang0cGp3MA==" 
+                       class="contact-link instagram" target="_blank">
+                        <i class="fab fa-instagram"></i> FOLLOW & DM
+                    </a>
+                </div>
+            </div>
+            
+            <p style="margin-top: 30px; color: #aaaaff; font-style: italic;">
+                Respon cepat dijamin. Semua pesan dienkripsi end-to-end untuk keamanan Anda.
+            </p>
+        </section>
+
+        <!-- Footer -->
+        <footer class="portal-footer">
+            <p>Portal Data Eksklusif &copy; <span id="currentYear"></span> | Diciptakan dan Diarsiteki oleh <strong>ALLZZ</strong></p>
+            <p>Semua data dalam sistem ini dilindungi oleh enkripsi tingkat militer. Akses tidak sah akan dilacak.</p>
+        </footer>
+    </div>
+
+    <!-- Kontrol Audio -->
+    <div class="audio-control" id="audioToggle" onclick="toggleAudio()">
+        <i class="fas fa-volume-up" id="audioIcon"></i>
+    </div>
+
+    <!-- Audio Background -->
+    <audio id="backgroundAudio" loop>
+        <source src="https://files.catbox.moe/yc3vpr.mp4" type="audio/mpeg">
+        Browser Anda tidak mendukung elemen audio.
+    </audio>
+
+    <script>
+        // Inisialisasi
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set tahun di footer
+            document.getElementById('currentYear').textContent = new Date().getFullYear();
+            
+            // Coba putar audio setelah interaksi pengguna
+            const audio = document.getElementById('backgroundAudio');
+            audio.volume = 0.4;
+            
+            document.body.addEventListener('click', function initAudio() {
+                audio.play().catch(e => console.log("Autoplay audio diblokir, butuh interaksi langsung"));
+                document.body.removeEventListener('click', initAudio);
+            });
+        });
+
+        // Fungsi toggle audio
+        function toggleAudio() {
+            const audio = document.getElementById('backgroundAudio');
+            const icon = document.getElementById('audioIcon');
+            
+            if (audio.paused) {
+                audio.play();
+                icon.className = 'fas fa-volume-up';
+                icon.style.color = '#ffffff';
+            } else {
+                audio.pause();
+                icon.className = 'fas fa-volume-mute';
+                icon.style.color = '#ff6666';
+            }
+        }
+
+        // Fungsi akses data
+        document.getElementById('accessButton').addEventListener('click', function() {
+            const dataContainer = document.getElementById('dataContainer');
+            const button = this;
+            
+            if (dataContainer.style.display === 'none' || dataContainer.style.display === '') {
+                // Tampilkan data dengan animasi
+                dataContainer.style.display = 'block';
+                setTimeout(() => {
+                    dataContainer.style.opacity = '1';
+                    dataContainer.style.transform = 'translateY(0)';
+                }, 10);
+                
+                // Ubah tombol
+                button.innerHTML = '<i class="fas fa-lock"></i> DATA TELAH TERBUKA';
+                button.style.background = 'linear-gradient(45deg, #00ccff, #5d00ff)';
+                
+                // Scroll ke data
+                dataContainer.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                
+                // Efek sukses
+                button.style.animation = 'pulse 0.5s 3';
+                setTimeout(() => {
+                    button.style.animation = '';
+                }, 1500);
+                
+                // Notifikasi
+                alert('✅ Akses diberikan! Semua data sekarang terbuka untuk Anda.');
+            } else {
+                // Sembunyikan data
+                dataContainer.style.opacity = '0';
+                dataContainer.style.transform = 'translateY(-20px)';
+                setTimeout(() => {
+                    dataContainer.style.display = 'none';
+                }, 300);
+                
+                button.innerHTML = '<i class="fas fa-unlock-alt"></i> AKSES SEMUA DATA';
+                button.style.background = 'linear-gradient(45deg, #5d00ff, #ff00dd)';
+            }
+        });
+
+        // Inisialisasi style untuk animasi
+        const dataContainer = document.getElementById('dataContainer');
+        dataContainer.style.opacity = '0';
+        dataContainer.style.transform = 'translateY(-20px)';
+        dataContainer.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+
+        // Efek hover untuk kartu data
+        document.querySelectorAll('.data-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-8px) scale(1.02)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0) scale(1)';
+            });
+        });
+
+        // Animasi pulsasi untuk elemen penting
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes pulse {
+                0% { transform: scale(1); }
+                50% { transform: scale(1.05); }
+                100% { transform: scale(1); }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
